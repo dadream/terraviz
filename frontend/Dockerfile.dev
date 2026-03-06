@@ -1,0 +1,20 @@
+# 使用项目中已有的镜像，避免由于镜像加速器导致的拉取失败
+FROM terraviz-wasm
+
+# 设置工作目录
+WORKDIR /app
+
+# 复制依赖配置
+COPY package.json package-lock.json ./
+
+# 安装依赖
+RUN npm install
+
+# 复制源代码
+COPY . .
+
+# 暴露 Vite 默认端口
+EXPOSE 5173
+
+# 启动开发服务器
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

@@ -1,0 +1,39 @@
+# Node / Frontend
+node_modules/
+dist/
+.env
+*.log
+frontend/vite.log
+frontend/test_*
+frontend/uv_test*
+
+# Build
+build/
+build_wasm/
+wasm/build_wasm/
+service/build/
+
+# Wasm Generated
+wasm/terraviz_core.js
+wasm/terraviz_core.wasm
+wasm/terraviz_core.js.wasm
+
+# Wasm Test / Data
+wasm/test_*
+wasm/verify_*
+wasm/offline_debug.js
+wasm/crash_repro.js
+wasm/*.bin
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.bak
+
+# C++ Build remnants (if any leaky ones)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
