@@ -24,11 +24,10 @@ docker stop vicrepo-lite-dev &> /dev/null || true
 docker rm vicrepo-lite-dev &> /dev/null || true
 
 # 启动后端服务
-# 假设数据挂载在 /wksp/data (对应 host 的项目根目录下的 data 文件夹，或者根据实际环境调整)
-# 这里暂定挂载整个 wksp 根
+# 挂载项目根目录到 /wksp
 docker run -d \
     --name vicrepo-lite-dev \
-    -v "$SCRIPT_DIR/../../..:/wksp" \
+    -v "$SCRIPT_DIR/../..:/wksp" \
     -w "/wksp/workspace_new/terraviz/service" \
     --network host \
     qt-dev-env \
